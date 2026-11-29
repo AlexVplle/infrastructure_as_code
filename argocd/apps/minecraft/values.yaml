@@ -4,10 +4,10 @@ image:
 
 resources:
   requests:
-    memory: 10Gi
+    memory: 12Gi
     cpu: 2
   limits:
-    memory: 10Gi
+    memory: 12Gi
 
 startupProbe:
   enabled: true
@@ -18,7 +18,7 @@ minecraftServer:
   type: FORGE
   version: "1.20.1"
   forgeVersion: "47.4.20"
-  memory: 8G
+  memory: 10G
   serviceType: LoadBalancer
   worldSaveName: bettermc
   modrinth:
