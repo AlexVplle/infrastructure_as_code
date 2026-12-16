@@ -1,2 +1,2 @@
 exclude_paths:
-  - group_vars/vps/vault.yaml
+  - ansible/inventories/group_vars/vps/vault.yaml
