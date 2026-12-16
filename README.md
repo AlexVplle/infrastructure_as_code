@@ -8,3 +8,8 @@ Personal infrastructure for deploying my projects on a K3s cluster with ArgoCD.
 - K3s
 - ArgoCD
 - Helm
+- cert-manager
+- OpenBao
+- External Secrets
+- Prometheus
+- Grafana
