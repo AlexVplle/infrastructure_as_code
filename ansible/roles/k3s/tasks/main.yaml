@@ -12,6 +12,8 @@
   args:
     creates: "{{ k3s_binary_path }}"
     executable: /bin/bash
+  environment:
+    INSTALL_K3S_CHANNEL: "{{ k3s_channel }}"
 
 - name: Set k3s kubeconfig group and mode
   ansible.builtin.file:
