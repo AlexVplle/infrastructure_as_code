@@ -1,0 +1,36 @@
+---
+apiVersion: k8s.keycloak.org/v2beta1
+kind: KeycloakRealmImport
+metadata:
+  name: homelab
+spec:
+  keycloakCRName: keycloak
+  realm:
+    realm: homelab
+    enabled: true
+    groups:
+      - name: argocd-admins
+    clients:
+      - clientId: argocd
+        name: Argo CD
+        publicClient: true
+        rootUrl: https://argocd.alexvplle.com
+        redirectUris:
+          - https://argocd.alexvplle.com/auth/callback
+          - https://argocd.alexvplle.com/pkce/verify
+          - http://localhost:8085/auth/callback
+        webOrigins:
+          - https://argocd.alexvplle.com
+        attributes:
+          pkce.code.challenge.method: S256
+          post.logout.redirect.uris: https://argocd.alexvplle.com
+        protocolMappers:
+          - name: groups
+            protocol: openid-connect
+            protocolMapper: oidc-group-membership-mapper
+            config:
+              claim.name: groups
+              full.path: "false"
+              id.token.claim: "true"
+              access.token.claim: "true"
+              userinfo.token.claim: "true"
