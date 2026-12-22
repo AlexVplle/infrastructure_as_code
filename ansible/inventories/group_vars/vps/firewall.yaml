@@ -10,6 +10,9 @@ firewall:
     - port: "443"
       proto: tcp
       comment: HTTPS
+    - port: "6443"
+      proto: tcp
+      comment: Kubernetes API
     - port: "25565"
       proto: tcp
       comment: Minecraft

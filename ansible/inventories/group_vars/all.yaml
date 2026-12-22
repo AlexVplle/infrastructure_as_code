@@ -1,4 +1,4 @@
 ---
 domain_name: "{{ vault_domain_name }}"
 base_domain: "{{ vault_domain_name }}"
-kube_config_path_home: "/home/{{ ansible_user }}/.kube/config"
+kubeconfig_path: /etc/rancher/k3s/k3s.yaml

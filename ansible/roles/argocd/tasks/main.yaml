@@ -1,15 +1,11 @@
 ---
 - name: Add Argo Helm repository
   ansible.builtin.command: helm repo add argo https://argoproj.github.io/argo-helm
-  become: true
-  become_user: "{{ ansible_user }}"
   changed_when: false
   failed_when: false
 
 - name: Update Helm repositories
   ansible.builtin.command: helm repo update
-  become: true
-  become_user: "{{ ansible_user }}"
   changed_when: false
 
 - name: Install/Upgrade ArgoCD via Helm
@@ -22,8 +18,8 @@
     --force-conflicts
   args:
     stdin: "{{ lookup('ansible.builtin.template', 'values.yaml.j2') }}"
-  become: true
-  become_user: "{{ ansible_user }}"
+  environment:
+    KUBECONFIG: "{{ kubeconfig_path }}"
   register: argocd_helm_result
   changed_when: "'has been upgraded' in argocd_helm_result.stdout or 'has been installed' in argocd_helm_result.stdout"
 
@@ -32,8 +28,6 @@
   args:
     stdin: "{{ lookup('ansible.builtin.file', playbook_dir + '/../argocd/root-app.yaml') }}"
   environment:
-    KUBECONFIG: "{{ kube_config_path_home }}"
-  become: true
-  become_user: "{{ ansible_user }}"
+    KUBECONFIG: "{{ kubeconfig_path }}"
   register: argocd_root_app_result
   changed_when: "'unchanged' not in argocd_root_app_result.stdout"

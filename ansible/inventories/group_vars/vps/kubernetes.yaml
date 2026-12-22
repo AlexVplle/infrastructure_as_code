@@ -1,0 +1,3 @@
+---
+kubernetes:
+  url: "kubernetes.{{ domain_name }}"

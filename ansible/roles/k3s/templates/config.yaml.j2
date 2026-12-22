@@ -1,0 +1,5 @@
+---
+tls-san:
+  - "{{ kubernetes.url }}"
+kube-apiserver-arg:
+  - "authentication-config={{ k3s_config_dir }}/authentication-config.yaml"

@@ -1,6 +1,4 @@
 ---
 k3s_channel: v1.37
 k3s_binary_path: /usr/local/bin/k3s
-k3s_config_path: /etc/rancher/k3s/k3s.yaml
-k3s_write_kubeconfig_mode: "640"
-k3s_write_kubeconfig_group: k3s
+k3s_config_dir: /etc/rancher/k3s
