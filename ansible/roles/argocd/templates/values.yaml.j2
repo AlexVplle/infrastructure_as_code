@@ -1,0 +1,27 @@
+---
+configs:
+  params:
+    server.insecure: true
+  cm:
+    url: "https://{{ argocd.url }}"
+    admin.enabled: false
+    oidc.config: |
+      name: Keycloak
+      issuer: https://{{ keycloak.url }}/realms/{{ keycloak.realm }}
+      clientID: argocd
+      enablePKCEAuthentication: true
+      requestedScopes: ["openid", "profile", "email"]
+  rbac:
+    policy.csv: |
+      g, argocd-admins, role:admin
+
+server:
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    hostname: "{{ argocd.url }}"
+    tls: true
+    annotations:
+      traefik.ingress.kubernetes.io/router.entrypoints: websecure
+      cert-manager.io/cluster-issuer: letsencrypt-prod
+      traefik.ingress.kubernetes.io/service.serversscheme: http

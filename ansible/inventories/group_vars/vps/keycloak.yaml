@@ -1,0 +1,4 @@
+---
+keycloak:
+  url: "keycloak.{{ domain_name }}"
+  realm: homelab
